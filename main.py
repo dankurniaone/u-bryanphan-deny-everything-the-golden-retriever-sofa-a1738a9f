@@ -2,16 +2,18 @@
 
 One square picture. A golden retriever sits bolt upright in the middle
 of a blue sofa, deadpan, staring straight at whoever just walked in.
-The centre cushion has burst open under him. White stuffing is piled
-on the seat, spilling onto the floor, floating in the air, and stuck
-to his head and one ear. The caption underneath does the denying:
-"It was like that when I got here."
+The cushion has burst open under him. White stuffing is piled across
+the seat and floor and clings to his head and one ear. The caption
+underneath does the denying: "I've never seen this sofa in my life."
 
-The picture is a composite of freely licensed Pexels photos (the dog,
-the sofa, and the stuffing texture), cut out and layered offline, then
-graded and captioned. No image model output is used. The finished
-1024x1024 PNG ships in this repo as cartoon.png, and this program
-checks it against the gate and writes it to /output/entry.png.
+Round 2 tightens the frame on the dog, grounds the stuffing in mounds
+on the seat and floor instead of floating blobs, and sharpens the
+caption. The picture is a composite of freely licensed Pexels photos
+(the dog, the sofa, and stuffing textures), cut out and layered
+offline, then graded and captioned. No image model output is used.
+The finished 1024x1024 PNG ships in this repo as cartoon.png, and
+this program checks it against the gate and writes it to
+$MAKEFUN_OUTPUT_DIR/entry.png (default /output/entry.png).
 """
 
 import os
@@ -20,7 +22,7 @@ import struct
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ASSET = os.path.join(HERE, "cartoon.png")
-OUT = "/output/entry.png"
+OUT = os.path.join(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"), "entry.png")
 MAX_BYTES = 1_048_576
 
 
@@ -39,7 +41,7 @@ def check_png(path):
 
 def main():
     size = check_png(ASSET)
-    os.makedirs("/output", exist_ok=True)
+    os.makedirs(os.path.dirname(OUT), exist_ok=True)
     shutil.copyfile(ASSET, OUT)
     # Read the copy back so a truncated write fails here, not at the gate.
     written = check_png(OUT)
