@@ -8,13 +8,13 @@ A [make.fun](https://make.fun/bounty/u-bryanphan-deny-everything-the-golden-retr
 
 ## The picture
 
-A golden retriever sits bolt upright in the middle of a blue sofa, staring straight at the camera with a completely flat expression. The cushion under him has burst open. White stuffing is piled across the seat and floor and clings to his head and one ear. Underneath, in the style of a newspaper cartoon caption, he says: "I've never seen this sofa in my life."
+The sofa is a crime scene. The seat cushion is torn open, stuffing is piled on the seat and the floor with a trail leading across the rug, and yellow evidence markers number every pile, including the fluff still stuck to the golden retriever's ear. He sits in the spotlight beside the wreckage, deadpan, and the caption underneath does the denying: "My lawyer says I don't have to answer that."
 
-The joke is the gap between the wreckage and the face. Everything around him says guilty. He says nothing happened.
+Round 3 drops the earlier never-seen-this-sofa line. The evidence is catalogued, the suspect is calm, and he has clearly been advised.
 
 ## How it was made
 
-The image is a composite of freely licensed Pexels photos: the golden retriever (photo 33145687), the blue sofa (photo 8135269), and stuffing textures from a cloud photo (4030887) and a fibre close-up (13717225). No image model output is used. Round 2 cuts the dog out by saturation so the fur edge stays clean, frames him larger, grounds the stuffing in ragged mounds on the seat and floor, and sets a sharper caption. The result is graded with a warm vignette and stays under the 1 MiB gate at 1024x1024.
+Image generation was tried first and blocked. The image is a composite of freely licensed Pexels photos: the golden retriever (photo 33145687), the blue sofa (photo 8135269), and stuffing texture from a fibre close-up (13717225). No image model output is used, and it is not clip-art. The dog is cut out by saturation with hole filling so the fur edge stays clean, the stuffing piles are ragged fibre-texture mounds, and the scene is graded with a spotlight vignette. The result stays under the 1 MiB gate at 1024x1024.
 
 ## How it runs
 

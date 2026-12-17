@@ -1,19 +1,20 @@
 """Deny Everything: The Golden Retriever Sofa Cushion Contest.
 
-One square picture. A golden retriever sits bolt upright in the middle
-of a blue sofa, deadpan, staring straight at whoever just walked in.
-The cushion has burst open under him. White stuffing is piled across
-the seat and floor and clings to his head and one ear. The caption
-underneath does the denying: "I've never seen this sofa in my life."
+Round 3 changes the mechanism. The sofa is now a crime scene: the
+seat cushion is torn open, stuffing is piled on the seat and the
+floor with a trail leading to the dog, and yellow evidence markers
+number every pile, including the fluff still stuck to his ear. The
+golden sits in the spotlight, deadpan, and the caption does the
+denying: "My lawyer says I don't have to answer that."
 
-Round 2 tightens the frame on the dog, grounds the stuffing in mounds
-on the seat and floor instead of floating blobs, and sharpens the
-caption. The picture is a composite of freely licensed Pexels photos
-(the dog, the sofa, and stuffing textures), cut out and layered
-offline, then graded and captioned. No image model output is used.
-The finished 1024x1024 PNG ships in this repo as cartoon.png, and
-this program checks it against the gate and writes it to
-$MAKEFUN_OUTPUT_DIR/entry.png (default /output/entry.png).
+The picture is a composite of freely licensed Pexels photos (the
+dog 33145687, the sofa 8135269, stuffing texture from a fibre
+close-up 13717225), cut out and layered offline, then graded and
+captioned. Image generation was tried first and blocked, so no
+image model output is used. The finished 1024x1024 PNG ships in
+this repo as cartoon.png, and this program checks it against the
+gate and writes it to $MAKEFUN_OUTPUT_DIR/entry.png (default
+/output/entry.png).
 """
 
 import os
@@ -33,6 +34,8 @@ def check_png(path):
         raise ValueError(f"entry is {len(data)} bytes, gate is {MAX_BYTES}")
     if data[:8] != b"\x89PNG\r\n\x1a\n":
         raise ValueError("asset is not a PNG")
+    if data[12:16] != b"IHDR":
+        raise ValueError("asset PNG has no IHDR chunk")
     width, height = struct.unpack(">II", data[16:24])
     if (width, height) != (1024, 1024):
         raise ValueError(f"entry is {width}x{height}, gate is 1024x1024")
